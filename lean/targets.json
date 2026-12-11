@@ -24,6 +24,30 @@
           "value": "此问考察有限连通简单图的支配多项式分裂域能否实现每个指定正整数秩的初等阿贝尔二群。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank zero lies outside the stated range. Empty graphs are excluded by connectedness, and a singleton has trivial Galois group. Rational linear factors do not affect the splitting field.",
+        "correspondence": {
+          "conclusion": "The Galois group of the full domination polynomial over the rationals is required to be isomorphic to the direct product of the prescribed number of cyclic groups of order two.",
+          "correspondence": "The frozen Lean target represents each positive integer rank as a positive natural number and each finite simple graph by a finite labeling. Its filtered powerset sum is the domination polynomial, and the final group isomorphism and connectedness belong to the same witness.",
+          "definitions": "Section 4 counts dominating subsets by cardinality, and Section 1 defines the Galois group of a polynomial with rational coefficients through its splitting field.",
+          "hypotheses": "The integer rank is at least one. For each rank the witness is a finite connected simple graph, with the number of vertices allowed to vary.",
+          "reviewer": "site-review-OKpxa_h0pRArXCyohDuqYVoNfeY4TKstNDo5-8UmspI",
+          "scope": "This is the explicitly stated connected part of Question 1. Its affirmative answer implies the first part. Combining affirmative answers to the first part and Question 2 would imply it. The connected even-order question in Question 3 has a broader group range.",
+          "source_statement": "The second sentence of Question 1 in Section 4.2 on page 12 asks whether the realizations for every positive rank in the first sentence can always be made connected."
+        },
+        "dependencies": "The target uses finite sets, graph adjacency and connectedness, polynomials over the rationals, splitting-field automorphisms and a finite power of the order-two group, all as mathematical objects from Mathlib.",
+        "domains": "The rank and vertex count are natural numbers, the graph is finite, simple and connected, and the polynomial and splitting-field Galois group are taken over the rational numbers.",
+        "evidence": {
+          "audit_sha256": "9d2bb530392eb6e793b1dd4c2961202e1915d9443ea7ae3f31b6f13524c96905",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dfaf063ab91de6035602e5670054e2fe9fcfd4fa45122e91c0a88a1765070589"
+        },
+        "nonvacuity": "There are admissible ranks starting at one. The paper exhibits connected graphs in ranks one through four, and the requested conclusion still quantifies over every positive rank.",
+        "preparer": "site-publication-bddff8b025b45c1cff75db930eab4e59d2259dd0",
+        "reviewer": "site-review-OKpxa_h0pRArXCyohDuqYVoNfeY4TKstNDo5-8UmspI",
+        "source_sha256": "55d0cae2771681b75f59d80d2d9995c80df621b1b4294767f7d68f10d452619a",
+        "target_digest": "4877a04fe25bb7738e82a71c62cf421e08ad8992fa7534002a32a27b5cc6dae0"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "bddff8b025b45c1cff75db930eab4e59d2259dd0",
         "sha256": "55d0cae2771681b75f59d80d2d9995c80df621b1b4294767f7d68f10d452619a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4877a04fe25bb7738e82a71c62cf421e08ad8992fa7534002a32a27b5cc6dae0"
     }
   }
