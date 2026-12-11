@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023108-4B43-ElementaryAbelianTwoGroupsFromDominationOfConnectedGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple graph. A set $S\\subseteq V$ is dominating if every vertex in $V\\setminus S$ has a neighbor in $S$. Define the domination polynomial by\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\S\\text{ dominates }G}}X^{|S|}.$$\n\nFor every integer $r\\ge 1$, does there exist a finite connected simple graph $G$ such that the Galois group of the splitting field of $D(G,X)$ over $\\mathbb{Q}$ is isomorphic to $(\\mathbb{Z}/2\\mathbb{Z})^r$?",
+          "title": "Realizing elementary abelian 2-groups using domination polynomials of connected graphs",
+          "value": "This asks whether connected finite simple graphs realize elementary abelian two-groups of arbitrarily prescribed rank through the splitting fields of their domination polynomials."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 为有限简单图。对任意 $S\\subseteq V$，若 $V\\setminus S$ 中的每个顶点都在 $S$ 中有邻点，则称 $S$ 为支配集。定义支配多项式\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\S\\text{ 是 }G\\text{ 的支配集}}}X^{|S|}.$$\n\n对每个整数 $r\\ge 1$，是否都存在有限连通简单图 $G$，使其支配多项式 $D(G,X)$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群同构于 $(\\mathbb{Z}/2\\mathbb{Z})^r$？",
+          "title": "由连通图的支配多项式实现初等阿贝尔二群",
+          "value": "此问考察有限连通简单图的支配多项式分裂域能否实现每个指定正整数秩的初等阿贝尔二群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 4.2, second question in Question 1, page 12.",
+        "path": "README.md",
+        "prior_credit": "Cosme-Álvarez and Zenteno pose this connected realization question. They give complete graphs for ranks one through three and construct a connected realization of rank four in Proposition 4.5.",
+        "revision": "bddff8b025b45c1cff75db930eab4e59d2259dd0",
+        "sha256": "55d0cae2771681b75f59d80d2d9995c80df621b1b4294767f7d68f10d452619a"
+      },
+      "state": "preparing",
+      "target_digest": "4877a04fe25bb7738e82a71c62cf421e08ad8992fa7534002a32a27b5cc6dae0"
+    }
+  }
 }
