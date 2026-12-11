@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank one is included and rank zero is outside the question. The graph must also satisfy the separate connectedness and Galois group conditions.",
+      "clause": "rank-and-finite-graph",
+      "conclusion": "A finite simple graph and its number of vertices must exist for each permitted rank, so both witnesses are allowed to depend on that rank.",
+      "definitions": "The positive integers in the question are represented by natural numbers at least one. A finite simple graph can be given labels from the finite type with its number of vertices.",
+      "dependencies": "Finite relabeling preserves adjacency, dominating sets and their cardinalities. This gives the same polynomial and is sufficient to use finitely labeled graphs.",
+      "hypotheses": "The bound of one on the rank is the only numerical hypothesis. The frozen assumptions give no upper bound on the number of vertices.",
+      "nonvacuity": "The rank condition has genuine instances at every positive rank. The source gives the complete graph on three vertices as a concrete first-rank instance.",
+      "quantifiers": "The source puts every positive integer rank before the existential graph. Lean introduces the natural rank first and places both the vertex count and graph inside its consequent.",
+      "scope_and_credit": "The rank and group family are introduced in the first sentence of Question 1 by Cosme-Álvarez and Zenteno. The next sentence retains that family and rank range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph cannot satisfy connectedness. A one-vertex connected graph yields the polynomial X and therefore a trivial splitting-field Galois group.",
+      "clause": "connected-graph",
+      "conclusion": "The graph that witnesses the Galois group condition must itself be connected. Connectivity and the group condition are conjoined in the frozen Lean declaration.",
+      "definitions": "The simple graph is loopless and undirected. Its connectedness means it is nonempty and every pair of vertices is joined by a walk.",
+      "dependencies": "Connectivity is the standard simple graph property and is preserved by relabeling. The source product constructions give examples under additional conditions.",
+      "hypotheses": "The problem imposes no completeness, universal vertex, domination-covered vertex, or bound on the size of the graph.",
+      "nonvacuity": "Complete graphs give connected examples for ranks one through three. Proposition 4.5 gives a connected example for rank four.",
+      "quantifiers": "Connectedness is required of the same existential graph that realizes the requested group, for each positive rank separately.",
+      "scope_and_credit": "The sentence asking whether the group can always be realized by a connected graph explicitly belongs to Cosme-Álvarez and Zenteno in Question 1, page 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty graph the empty subset cannot dominate. The full vertex set always dominates, including at the level of the finite-set definition.",
+      "clause": "dominating-subsets",
+      "conclusion": "The filter selects exactly the dominating subsets specified in the frozen manuscript and the opening of Section 4.",
+      "definitions": "The disjunction in the filter permits membership of the vertex in the set or adjacency to a member of the set. This is equivalent to the outside-vertex criterion.",
+      "dependencies": "The finite powerset enumerates all vertex subsets, and the simple graph adjacency provides the neighbor relation. Classical decidability is used for filtering.",
+      "hypotheses": "The subset consists of vertices of the chosen graph. Full membership leaves no outside vertices to check, and no size restriction is imposed.",
+      "nonvacuity": "The full vertex set is always selected, so the family summed in the domination polynomial contains at least one set.",
+      "quantifiers": "The polynomial ranges over all subsets of the vertex set. For each candidate, every vertex outside it must have a neighbor that lies inside it.",
+      "scope_and_credit": "The definition is the domination condition stated by Cosme-Álvarez and Zenteno on page 9. The filter counts all dominating sets, including those above minimum size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sizes below the domination number give zero coefficients, so starting the paper sum at the domination number does not change the polynomial.",
+      "clause": "domination-polynomial",
+      "conclusion": "The Lean sum constructs the full domination polynomial shown in the frozen display. It retains any factors with rational roots.",
+      "definitions": "Grouping the summands by the size of the dominating subset gives the same coefficient as the count in the paper for each degree.",
+      "dependencies": "The sum uses the finite powerset, the domination predicate, the indeterminate of the rational polynomial ring and the cardinality of finite subsets.",
+      "hypotheses": "A finite graph makes the sum finite, and the polynomial is formed with rational coefficients for the splitting-field question.",
+      "nonvacuity": "The full vertex set is the unique subset with the maximum possible size. Its term gives leading coefficient one over the rationals.",
+      "quantifiers": "Each dominating vertex subset contributes once. The exponent in its summand is the cardinality of that subset.",
+      "scope_and_credit": "This is the definition from Section 4 on page 9, written as one monomial per dominating set. Rational linear factors omitted in some calculations have no effect on its splitting field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rational roots already lie in the base field. Omitting rational linear factors or changing root multiplicities leaves the splitting field unchanged.",
+      "clause": "whole-splitting-field",
+      "conclusion": "The group used on the left side of the required isomorphism is the Galois group of the full rational domination polynomial.",
+      "definitions": "The polynomial Galois group is the group of field automorphisms of the splitting field fixing the rational base. The coefficient type in Lean fixes that base.",
+      "dependencies": "The frozen rational polynomial type and the Mathlib polynomial Galois group express the base field and the splitting-field automorphisms.",
+      "hypotheses": "The entire domination polynomial is viewed over the rational numbers, as stated in the frozen assumptions.",
+      "nonvacuity": "The domination polynomial is monic and nonzero. The source gives explicit graphs whose splitting fields furnish nontrivial examples.",
+      "quantifiers": "For each chosen graph the Galois group in the conclusion belongs to its entire domination polynomial.",
+      "scope_and_credit": "The paper defines this convention in Section 1 and uses it for the whole polynomial in Question 1. The separately considered irreducible-factor problem in Section 6 has its own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank one asks for the cyclic group of order two. Rank zero would give the trivial direct power and is explicitly outside the source quantifier.",
+      "clause": "elementary-abelian-group",
+      "conclusion": "The Nonempty wrapper expresses existence of the multiplicative isomorphism. This is the affirmative proposition posed by the question and is the same proposition whose negation would settle it negatively.",
+      "definitions": "The additive group of integers modulo two is written multiplicatively in Lean. Functions from the finite index type form its direct power under pointwise multiplication.",
+      "dependencies": "The statement uses the group on the polynomial splitting field, the multiplicative wrapper of the additive residue group, and the pointwise group structure of the finite product.",
+      "hypotheses": "The rank is positive and the group on the polynomial side is taken over the rationals for the same finite connected simple graph.",
+      "nonvacuity": "The target direct product has two to the indicated rank elements. Even the first permitted case is nontrivial and is realized by the complete graph on three vertices.",
+      "quantifiers": "For each positive rank, the target asks for existence of a group isomorphism with exactly that many factors of order two.",
+      "scope_and_credit": "Cosme-Álvarez and Zenteno prove the positive cases up to rank four in the cited version. Their question asks for every positive rank, and the fixed cyclic cubic factor declaration resolves a different question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dfaf063ab91de6035602e5670054e2fe9fcfd4fa45122e91c0a88a1765070589",
+  "repository": "lean4human/L4H-20261211-023108-4B43-ElementaryAbelianTwoGroupsFromDominationOfConnectedGraphs",
+  "reviewer_operation": "site-review-OKpxa_h0pRArXCyohDuqYVoNfeY4TKstNDo5-8UmspI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact first and second sentences of Question 1 on page 12 determine the family, all positive ranks, and the requirement that the realizing graph be connected. The definitions on pages 1 and 9 fix the rational base, the splitting-field automorphism group, and the sum over all dominating vertex subsets. The full frozen statement and assumptions are accounted for by the six anchors. The witness and its vertex count are under the rank quantifier, the domination polynomial is defined for that graph, and its full splitting-field Galois group must be isomorphic to the specified direct product. Keeping rational linear factors preserves the splitting field. The source treats ranks one through four as established examples and poses the remaining universal question. The fixed cyclic cubic factor theorem concerns a different question from Section 6, so the attribution of Question 1 and its partial examples rests with the paper authors.",
+  "source_digest": "55d0cae2771681b75f59d80d2d9995c80df621b1b4294767f7d68f10d452619a",
+  "target_id": "proposition"
+}
